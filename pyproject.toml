@@ -1,0 +1,27 @@
+[project]
+name = "nebraska-maternity-care-access"
+version = "0.1.0"
+description = "Drive time to delivering hospitals for Nebraska women of reproductive age, and its association with prenatal care and birth outcomes."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Jaime Martinez Barajas" }]
+requires-python = ">=3.12,<3.13"
+# Only what Phase 0-1 needs. Each later phase adds its own packages (geopandas,
+# routing, statsmodels...) with a note on why, via `uv add <package>`.
+dependencies = [
+    "pandas>=2.2",
+    "requests>=2.32",
+    "python-dotenv>=1.0",
+]
+
+[dependency-groups]
+# Tools for working on the project, not needed to run the pipeline.
+dev = [
+    "jupyterlab>=4.2",
+    "ruff>=0.6",
+]
+
+[tool.uv]
+# This is an analysis project, not a library to publish, so uv should not try
+# to build and install it as a package.
+package = false
