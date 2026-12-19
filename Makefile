@@ -14,7 +14,7 @@ download:  ## Fetch raw data into data/raw/ (needs CENSUS_API_KEY in .env)
 	$(PY) -m src.download
 
 clean_data: download  ## Tidy raw data into data/processed/
-	@echo "[clean_data] not implemented yet"
+	$(PY) -m src.clean
 
 analyze: clean_data  ## Drive times, summaries and models into outputs/
 	@echo "[analyze] not implemented yet"

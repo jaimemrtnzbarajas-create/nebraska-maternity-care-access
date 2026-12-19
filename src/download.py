@@ -22,7 +22,7 @@ import hashlib
 import json
 import os
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import requests
@@ -59,7 +59,7 @@ def record(dest: Path, url: str, note: str = "") -> None:
     manifest = json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
     manifest[dest.name] = {
         "url": url,
-        "retrieved_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "retrieved_utc": datetime.now(UTC).isoformat(timespec="seconds"),
         "sha256": sha256(dest),
         "bytes": dest.stat().st_size,
         "note": note,

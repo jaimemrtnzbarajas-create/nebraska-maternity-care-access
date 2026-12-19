@@ -4,7 +4,7 @@
 drive time) from a hospital that delivers babies, and are longer drive times
 associated with later prenatal care or worse birth outcomes?
 
-**Status.** Phase 2: downloading data. Nothing has been analyzed yet.
+**Status.** Phase 3: data cleaned into `data/processed/`. Nothing has been analyzed yet.
 
 ## Why this matters
 
@@ -49,6 +49,15 @@ See [`data/SOURCES.md`](data/SOURCES.md). `make download` (or
 exactly as published. Each folder there gets a `manifest.json` with the URL,
 download time and a SHA-256 fingerprint of each file, so you can tell if a
 publisher later changes a file. Census data needs a free API key in `.env`.
+
+## Cleaning
+
+`make clean_data` turns the raw files into tidy CSVs in `data/processed/`
+(described in [`docs/data-dictionary.md`](docs/data-dictionary.md)). County
+tables are read out of the Nebraska PDFs with `pdfplumber`. Each step checks
+itself against a total the publisher printed (for example, the 93 counties
+must add up to the report's STATE row), and the pipeline stops if a check
+fails.
 
 ## Methods
 
