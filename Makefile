@@ -10,8 +10,8 @@ PY ?= uv run python
 
 all: download clean_data analyze figures map  ## Run the full pipeline
 
-download:  ## Fetch raw data into data/raw/
-	@echo "[download] not implemented yet (Phase 1+)"
+download:  ## Fetch raw data into data/raw/ (needs CENSUS_API_KEY in .env)
+	$(PY) -m src.download
 
 clean_data: download  ## Tidy raw data into data/processed/
 	@echo "[clean_data] not implemented yet"

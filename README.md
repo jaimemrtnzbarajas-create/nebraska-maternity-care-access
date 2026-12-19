@@ -4,7 +4,7 @@
 drive time) from a hospital that delivers babies, and are longer drive times
 associated with later prenatal care or worse birth outcomes?
 
-**Status.** Phase 0: project setup. No data has been downloaded or analyzed yet.
+**Status.** Phase 2: downloading data. Nothing has been analyzed yet.
 
 ## Why this matters
 
@@ -44,7 +44,11 @@ make all                # download, clean, analyze, and rebuild every figure and
 
 ## Data sources
 
-See [`data/SOURCES.md`](data/SOURCES.md).
+See [`data/SOURCES.md`](data/SOURCES.md). `make download` (or
+`uv run python -m src.download`) fetches every source into `data/raw/`
+exactly as published. Each folder there gets a `manifest.json` with the URL,
+download time and a SHA-256 fingerprint of each file, so you can tell if a
+publisher later changes a file. Census data needs a free API key in `.env`.
 
 ## Methods
 
@@ -52,9 +56,12 @@ _To come: drive-time calculation, population weighting, and statistical approach
 
 ## Small numbers and suppression
 
-_To come._ We follow each publisher's suppression rules, never try to recover
+We follow each publisher's suppression rules, never try to recover
 suppressed values, and pool years or group counties (for example by rurality)
-when counts are too small to report.
+when counts are too small to report. The strictest rule we have agreed to is
+CDC WONDER's: no number, rate or chart value based on 9 or fewer births is
+shown anywhere in this project. Details of each source's rules are in
+`data/SOURCES.md`. How we pool and group comes in the analysis phase.
 
 ## Limitations
 
