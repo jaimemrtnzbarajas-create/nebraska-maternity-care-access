@@ -37,6 +37,7 @@ make all                # download, clean, analyze, and rebuild every figure and
 | `data/manual/` | Hand-built tables, each row with a `source_url` | Yes |
 | `data/SOURCES.md` | Where every dataset came from | Yes |
 | `src/` | Pipeline scripts | Yes |
+| `docs/decisions/` | Why each data source and method was chosen | Yes |
 | `notebooks/` | Exploration only; the pipeline never depends on a notebook | Yes |
 | `figures/` | Charts | Yes, so readers see them on GitHub |
 | `outputs/` | Result tables and the map | Yes, same reason |
