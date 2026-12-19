@@ -1,0 +1,66 @@
+# Nebraska Maternity Care Access
+
+**Question.** Where in Nebraska do women of reproductive age live farthest (by
+drive time) from a hospital that delivers babies, and are longer drive times
+associated with later prenatal care or worse birth outcomes?
+
+**Status.** Phase 0: project setup. No data has been downloaded or analyzed yet.
+
+## Why this matters
+
+Many Nebraska counties have no hospital or birth center offering obstetric care
+and no obstetric providers, which March of Dimes defines as a "maternity care
+desert." This project measures how far people actually live from delivery care
+and describes what the data does and does not show about that distance and
+prenatal care or birth outcomes.
+
+## How to reproduce
+
+You need [git](https://git-scm.com/), [uv](https://docs.astral.sh/uv/) and
+`make` (on Windows: `winget install astral-sh.uv` and
+`winget install ezwinports.make`, or run `make` from Git Bash).
+
+```
+git clone https://github.com/jaimemrtnzbarajas-create/nebraska-maternity-care-access.git
+cd nebraska-maternity-care-access
+uv sync                 # installs Python 3.12 and the exact package versions in uv.lock
+cp .env.example .env    # then add your API keys to .env
+make all                # download, clean, analyze, and rebuild every figure and the map
+```
+
+## Repository layout
+
+| Path | What lives there | In git? |
+|---|---|---|
+| `data/raw/` | Downloads exactly as published | No (re-downloaded by `make download`) |
+| `data/processed/` | Cleaned tables built from raw data | No (rebuilt by `make`) |
+| `data/manual/` | Hand-built tables, each row with a `source_url` | Yes |
+| `data/SOURCES.md` | Where every dataset came from | Yes |
+| `src/` | Pipeline scripts | Yes |
+| `notebooks/` | Exploration only; the pipeline never depends on a notebook | Yes |
+| `figures/` | Charts | Yes, so readers see them on GitHub |
+| `outputs/` | Result tables and the map | Yes, same reason |
+
+## Data sources
+
+See [`data/SOURCES.md`](data/SOURCES.md).
+
+## Methods
+
+_To come: drive-time calculation, population weighting, and statistical approach._
+
+## Small numbers and suppression
+
+_To come._ We follow each publisher's suppression rules, never try to recover
+suppressed values, and pool years or group counties (for example by rurality)
+when counts are too small to report.
+
+## Limitations
+
+_To come._ Findings are associations, not evidence that distance causes any
+outcome.
+
+## License
+
+Code is released under the [MIT License](LICENSE). Data keeps the terms of its
+original publisher, listed in `data/SOURCES.md`.

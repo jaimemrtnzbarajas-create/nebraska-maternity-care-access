@@ -1,0 +1,40 @@
+# ---- Secrets ----
+# Real API keys live in .env, which must never be committed.
+.env
+!.env.example
+
+# ---- Data ----
+# Raw downloads are re-created by `make download`, so we don't version them
+# (they can be large, and the source is the record of truth, not our copy).
+data/raw/*
+!data/raw/.gitkeep
+# Processed data is re-created by `make clean_data`.
+data/processed/*
+!data/processed/.gitkeep
+# Note: data/manual/ (hand-built tables like the hospital list) IS tracked,
+# because it can't be re-downloaded.
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# ---- Notebooks ----
+.ipynb_checkpoints/
+
+# ---- R / Stata (in case we use them for a cross-check) ----
+.Rhistory
+.RData
+.Rproj.user/
+
+# ---- OS / editor ----
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
