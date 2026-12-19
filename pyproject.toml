@@ -13,6 +13,7 @@ dependencies = [
     "requests>=2.32",
     "python-dotenv>=1.0",
     "pdfplumber>=0.11",
+    "pyshp>=3.2.0",
 ]
 
 [dependency-groups]

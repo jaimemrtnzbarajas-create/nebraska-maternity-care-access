@@ -61,7 +61,16 @@ fails.
 
 ## Methods
 
-_To come: drive-time calculation, population weighting, and statistical approach._
+**Delivering hospitals, 2012–2016** (`uv run python -m src.hospitals`). We
+start from CMS's list of hospitals and its obstetric-services flag, then check
+each Nebraska hospital against the state's count of births that happened in
+its town each year: it counts as delivering only if both agree (at least 10
+births). Hospitals just over the state line are included, because Nebraskans
+near the border may deliver there. Addresses are placed on the map with the
+Census Geocoder. Details and limitations:
+[`docs/decisions/phase4-hospitals.md`](docs/decisions/phase4-hospitals.md).
+
+_To come: the current hospital list, drive-time calculation, population weighting, and statistical approach._
 
 ## Small numbers and suppression
 

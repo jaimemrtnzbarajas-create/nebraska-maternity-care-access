@@ -179,12 +179,67 @@ def chr_lbw() -> None:
     )
 
 
+def cms_pos() -> None:
+    """CMS Provider of Services (POS) files: every Medicare-certified hospital,
+    with an obstetric-services code (OB_SRVC_CD). December 2012, December 2016
+    and the newest quarter (Q3 2026). URLs come from https://data.cms.gov/data.json.
+    """
+    base = "https://data.cms.gov/sites/default/files/"
+    files = {
+        "POS_hospital_2012Q4.csv": "2021-01/POS_OTHER_DEC12_0.csv",
+        "POS_hospital_2016Q4.csv": "2021-01/POS_OTHER_DEC16.csv",
+        "POS_hospital_2026Q3.csv": "2026-10/e5a8afbb-a1f4-4d3b-bdb9-3968e194da0e/Hospital_and_other.DATA.Q3_2026.csv",
+    }
+    for name, path in files.items():
+        fetch_file(base + path, RAW / "cms_pos" / name, "Provider of Services File - Hospital & Non-Hospital Facilities")
+
+
+def county_adjacency() -> None:
+    """Census county adjacency file: used to list out-of-state counties that touch Nebraska."""
+    fetch_file(
+        "https://www2.census.gov/geo/docs/reference/county_adjacency/county_adjacency2023.txt",
+        RAW / "census_adjacency" / "county_adjacency2023.txt",
+        "Pipe-delimited: county, county GEOID, neighbor, neighbor GEOID",
+    )
+
+
+# Nebraska plus the six states that border it: CO, IA, KS, MO, SD, WY.
+BORDER_STATES = {"31": "NE", "08": "CO", "19": "IA", "20": "KS", "29": "MO", "46": "SD", "56": "WY"}
+
+
+def tiger_landmarks() -> None:
+    """Census TIGER/Line 2024 point and area landmarks for Nebraska and its neighbors.
+    Hospitals are landmarks with feature code K1231. Used only to place hospitals
+    whose street address the Census geocoder can't match.
+    """
+    base = "https://www2.census.gov/geo/tiger/TIGER2024/"
+    for fips in BORDER_STATES:
+        for kind in ("POINTLM", "AREALM"):
+            name = f"tl_2024_{fips}_{kind.lower()}.zip"
+            fetch_file(base + f"{kind}/{name}", RAW / "tiger_landmarks" / name, f"TIGER/Line 2024 {kind}")
+
+
+def gazetteer_places() -> None:
+    """Census 2024 Gazetteer: an internal point for every city, town and CDP.
+    The last-resort location for a hospital: the center of its town.
+    """
+    fetch_file(
+        "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_Gaz_place_national.zip",
+        RAW / "census_gazetteer" / "2024_Gaz_place_national.zip",
+        "Tab-delimited place list with INTPTLAT/INTPTLONG",
+    )
+
+
 SOURCES = {
     "census_dhc": census_dhc,
     "census_centers": census_centers,
     "census_acs": census_acs,
     "ne_vital_stats": ne_vital_stats,
     "chr_lbw": chr_lbw,
+    "cms_pos": cms_pos,
+    "county_adjacency": county_adjacency,
+    "tiger_landmarks": tiger_landmarks,
+    "gazetteer_places": gazetteer_places,
 }
 
 

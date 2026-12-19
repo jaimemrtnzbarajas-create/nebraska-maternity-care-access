@@ -89,6 +89,61 @@ also carry a `source_url` column on every row.
 - **Notes:** Tables are stored as exported in `data/manual/wonder/`. Each row was checked against the group totals.
 - **Used by:** later analysis (urban–rural check)
 
+## CMS Provider of Services (POS) files, hospitals
+- **Name:** Provider of Services File – Hospital & Non-Hospital Facilities, December 2012, December 2016 and Q3 2026
+- **Publisher:** Centers for Medicare & Medicaid Services (CMS)
+- **URL:** https://data.cms.gov/sites/default/files/2021-01/POS_OTHER_DEC12_0.csv, https://data.cms.gov/sites/default/files/2021-01/POS_OTHER_DEC16.csv, https://data.cms.gov/sites/default/files/2026-10/e5a8afbb-a1f4-4d3b-bdb9-3968e194da0e/Hospital_and_other.DATA.Q3_2026.csv (found through https://data.cms.gov/data.json; landing page https://data.cms.gov/provider-characteristics/hospitals-and-other-facilities/provider-of-services-file-hospital-non-hospital-facilities)
+- **Date downloaded:** 2026-12-19 (`data/raw/cms_pos/manifest.json`)
+- **License / terms:** U.S. federal government work, public domain.
+- **Years / geography covered:** Every Medicare-certified provider in the U.S. at each date. We keep active short-term and Critical Access Hospitals in Nebraska and in the 40 out-of-state counties that touch Nebraska.
+- **Suppression rules:** None (facility records, not people).
+- **Notes:** `OB_SRVC_CD` is the obstetric-services code: 0 = none, 1 = by hospital staff, 2 = under arrangement, 3 = both. Hospitals fill it in themselves at certification, and it isn't always kept up to date, so we check it against births (Phase 4 decision note). The 2026 file is for the current-hospital list (Phase 4b).
+- **Used by:** `src/download.py` (`cms_pos`), `src/hospitals.py`
+
+## Census county adjacency file (2023)
+- **Name:** County Adjacency File, 2023
+- **Publisher:** U.S. Census Bureau
+- **URL:** https://www2.census.gov/geo/docs/reference/county_adjacency/county_adjacency2023.txt
+- **Date downloaded:** 2026-12-19 (`data/raw/census_adjacency/manifest.json`)
+- **License / terms:** U.S. federal government work, public domain.
+- **Years / geography covered:** Every U.S. county and the counties it touches.
+- **Suppression rules:** None.
+- **Notes:** Defines the "border ring": out-of-state counties that touch Nebraska, where hospitals Nebraskans may drive to are kept.
+- **Used by:** `src/hospitals.py`
+
+## Census Geocoder (batch address matching)
+- **Name:** Census Geocoder, `locations/addressbatch`, benchmark Public_AR_Current
+- **Publisher:** U.S. Census Bureau
+- **URL:** https://geocoding.geo.census.gov/geocoder/locations/addressbatch (documentation: https://geocoding.geo.census.gov/geocoder/Geocoding_Services_API.html)
+- **Date downloaded:** 2026-12-19 (request and answer saved in `data/raw/census_geocoder/`)
+- **License / terms:** Free public U.S. government service; results are public domain.
+- **Years / geography covered:** Hospital street addresses from the CMS POS files.
+- **Suppression rules:** None.
+- **Notes:** Only single, unambiguous matches are used. P.O. boxes and suite numbers are removed before matching.
+- **Used by:** `src/geocode.py`
+
+## Census TIGER/Line 2024 landmarks
+- **Name:** TIGER/Line Shapefiles 2024, Point Landmarks (POINTLM) and Area Landmarks (AREALM), for NE, CO, IA, KS, MO, SD, WY
+- **Publisher:** U.S. Census Bureau
+- **URL:** https://www2.census.gov/geo/tiger/TIGER2024/POINTLM/ and https://www2.census.gov/geo/tiger/TIGER2024/AREALM/ (files `tl_2024_<state FIPS>_pointlm.zip`, `tl_2024_<state FIPS>_arealm.zip`)
+- **Date downloaded:** 2026-12-19 (`data/raw/tiger_landmarks/manifest.json`)
+- **License / terms:** U.S. federal government work, public domain.
+- **Years / geography covered:** 2024 landmarks; we use only hospitals (feature code K1231).
+- **Suppression rules:** None.
+- **Notes:** Used only for hospitals the geocoder couldn't match, and only when the landmark's name clearly identifies the hospital (see `data/manual/hospital_location_fixes.csv`).
+- **Used by:** `src/geocode.py`
+
+## Census 2024 Gazetteer, places
+- **Name:** 2024 Gazetteer Files, Places (national)
+- **Publisher:** U.S. Census Bureau
+- **URL:** https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_Gaz_place_national.zip
+- **Date downloaded:** 2026-12-19 (`data/raw/census_gazetteer/manifest.json`)
+- **License / terms:** U.S. federal government work, public domain.
+- **Years / geography covered:** Every incorporated place and CDP, 2024, with an internal point.
+- **Suppression rules:** None.
+- **Notes:** Last-resort hospital location (town center), always flagged "approximate".
+- **Used by:** `src/geocode.py`
+
 ---
 
 # Planned sources (not yet downloaded)
