@@ -1,0 +1,23 @@
+ccn,name,method,value,source_url,note
+281336,York General Hospital,address,"2222 N Lincoln Ave, York, NE 68467",https://data.cms.gov/sites/default/files/2026-10/e5a8afbb-a1f4-4d3b-bdb9-3968e194da0e/Hospital_and_other.DATA.Q3_2026.csv,"Older address '2222 Lincoln Ave' matched both N and S Lincoln Ave; the 2026 CMS file gives N Lincoln Ave"
+060001,North Colorado Medical Center,landmark,08|North Colorado Medical Ctr,https://www2.census.gov/geo/tiger/TIGER2024/AREALM/tl_2024_08_arealm.zip,"'1801 16th St' matched both E and W 16th St; the landmark sits on W 16th St"
+280013,The Nebraska Medical Center Dba Nebraska Medicine,landmark,31|University of Nebraska Medical Ctr,https://www2.census.gov/geo/tiger/TIGER2024/AREALM/tl_2024_31_arealm.zip,Campus mail address (987400 Nebraska Medical Center) is not a street address
+280132,Bellevue Medical Center,landmark,31|Nebraska Medicine Bellevue,https://www2.census.gov/geo/tiger/TIGER2024/AREALM/tl_2024_31_arealm.zip,Street (Bellevue Medical Center Dr) not in the geocoder's road file
+281342,Chi Health St Mary's,landmark,31|St Mary Hosp,https://www2.census.gov/geo/tiger/TIGER2024/POINTLM/tl_2024_31_pointlm.zip,Landmark 0.4 km from the Nebraska City town center
+280081,Chi Health Immanuel,landmark,31|Immanuel Medical Ctr,https://www2.census.gov/geo/tiger/TIGER2024/POINTLM/tl_2024_31_pointlm.zip,
+531307,Community Hospital,landmark,56|Community Hosp,https://www2.census.gov/geo/tiger/TIGER2024/POINTLM/tl_2024_56_pointlm.zip,Only hospital landmark with this name in Wyoming; 2.5 km from the Torrington town center
+281348,Tri Valley Health System,landmark,31|Cambridge Memorial Hosp,https://www2.census.gov/geo/tiger/TIGER2024/POINTLM/tl_2024_31_pointlm.zip,Landmark carries the hospital's former name; only hospital landmark in Cambridge
+281321,Oakland Mercy Hospital,landmark,31|Oakland Memorial Hosp,https://www2.census.gov/geo/tiger/TIGER2024/POINTLM/tl_2024_31_pointlm.zip,Landmark carries an older name; only hospital landmark in Oakland
+281349,Pender Community Hospital,town_center,3138750,https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_Gaz_place_national.zip,No hospital landmark in Pender
+281357,Sidney Regional Medical Center,town_center,3145295,https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_Gaz_place_national.zip,"The 'Memorial Hosp' landmark in Sidney may be the old building, so the town center is used"
+171363,"Community Memorial Healthcare, Inc",town_center,2045050,https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_Gaz_place_national.zip,"A landmark named only 'Hospital' is 0.6 km from the town center; not used because the name is generic"
+430084,Phs Indian Hospital At Rosebud,town_center,4655940,https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_Gaz_place_national.zip,"A landmark named only 'Hospital' is 3.2 km away; not used because the name is generic"
+430081,Phs Indian Hospital At Pine Ridge,town_center,4649660,https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_Gaz_place_national.zip,No hospital landmark in Pine Ridge
+281347,Osmond General Hospital,town_center,3137595,https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_Gaz_place_national.zip,Not delivering; placed for completeness
+280133,"Nebraska Spine Hospital, Llc",town_center,3137000,https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_Gaz_place_national.zip,Not delivering; placed for completeness
+280119,Winnebago Ihs Hospital,town_center,3153275,https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_Gaz_place_national.zip,Not delivering; placed for completeness
+281324,Nemaha County Hospital,town_center,3102655,https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_Gaz_place_national.zip,Not delivering; placed for completeness
+281310,Regional West Garden County Hospital,town_center,3137560,https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_Gaz_place_national.zip,Not delivering; placed for completeness
+261303,Community Hospital Association,town_center,2923266,https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_Gaz_place_national.zip,Not delivering; placed for completeness
+281307,Saunders Medical Center,town_center,3150965,https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_Gaz_place_national.zip,"Not delivering; '1760 County Rd J' matched several county roads"
+281303,Niobrara Valley Hospital,town_center,3129750,https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_Gaz_place_national.zip,Not delivering; placed for completeness

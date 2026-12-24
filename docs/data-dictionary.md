@@ -57,6 +57,35 @@ Long format: `urbanization` (NCHS 2013 class), `measure` (`trimester_pnc_began`,
 `birth_weight`, `gestational_age_oe`), `category`, `births`, `suppressed`.
 Suppressed cells are left blank, never filled in.
 
+## `ne_births_by_place_2012_2016.csv`: births by place of occurrence (Nebraska DHHS)
+Table 4 of the Vital Statistics Reports: births that *happened* in each place,
+whoever the mother was. Used only to check which hospitals delivered.
+| Column | Meaning |
+|---|---|
+| `year` | 2012–2016 |
+| `county_fips`, `county_name` | County (blank on the `state` row) |
+| `kind` | `state`, `county` (whole county), `town` (a town with its own row), or `balance` (the county outside those towns) |
+| `place` | The name printed in the table |
+| `births_occurring` | Births that happened there that year |
+
+## `hospitals_2012_2016.csv`: hospitals and whether they delivered babies
+One row per hospital (138): Nebraska, plus the out-of-state counties that touch
+Nebraska. Method: `docs/decisions/phase4-hospitals.md`.
+| Column | Meaning |
+|---|---|
+| `ccn` | CMS certification number (the hospital's ID) |
+| `name`, `address`, `city`, `state`, `zip`, `county_fips` | From the 2016 CMS file (2012 if it closed before 2016) |
+| `hospital_type` | `short-term acute` or `critical access` |
+| `pos_ob_2012`, `pos_ob_2016` | CMS obstetric code: 0 none, 1 staff, 2 under arrangement, 3 both; `not in file` if not certified that year |
+| `births_at_location_2012` … `_2016` | Nebraska only: births happening at the hospital's Table 4 place (town, county balance or county) |
+| `status_2012_2016` | `delivering all 5 years`, `delivering some years`, `flagged by CMS but no births recorded`, `not delivering`; out of state: `delivering (CMS only)`, `uncertain (CMS flag changed 2012-2016)`, `not delivering` |
+| `years_delivering` | The years it counts as delivering, `;`-separated |
+| `evidence` | Plain-language reason for the status |
+| `source_url` | The files the row rests on |
+| `lon`, `lat` | Location (WGS84 degrees) |
+| `geocode_method` | `census geocoder (street address)`, `census geocoder (corrected address…)`, `census TIGER/Line hospital landmark`, or `approximate: town center (Census Gazetteer)` |
+| `geocode_detail` | The matched address, landmark or town |
+
 ## Small numbers
 Several of these tables contain counts of 9 or fewer. They're kept here so
 they can be pooled, but **no figure, table or map in this project shows any

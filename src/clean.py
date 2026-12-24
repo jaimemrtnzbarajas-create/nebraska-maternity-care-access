@@ -195,6 +195,10 @@ def ne_vital_stats() -> None:
     out.to_csv(OUT / "county_ne_outcomes_2012_2016.csv", index=False)
     print(f"  wrote county_ne_outcomes_2012_2016.csv ({len(out)} rows)")
 
+    places = vs.births_by_place(counties)
+    places.to_csv(OUT / "ne_births_by_place_2012_2016.csv", index=False)
+    print(f"  wrote ne_births_by_place_2012_2016.csv ({len(places)} rows)")
+
 
 STEPS = {"blockgroups": blockgroups, "county_acs": county_acs, "chr_lbw": chr_lbw, "wonder": wonder,
          "ne_vital_stats": ne_vital_stats}
