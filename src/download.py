@@ -194,6 +194,23 @@ def cms_pos() -> None:
         fetch_file(base + path, RAW / "cms_pos" / name, "Provider of Services File - Hospital & Non-Hospital Facilities")
 
 
+def cms_maternal() -> None:
+    """CMS Maternal Health measures by hospital, calendar year 2025, and CMS's footnote key.
+    Found through https://data.cms.gov/provider-data/dataset/nrdb-3fcy.
+    """
+    base = "https://data.cms.gov/provider-data/sites/default/files/resources/"
+    fetch_file(
+        base + "a4ec69ec51849447e9631f61f696f938_1793289945/Maternal_Health-Hospital_2.csv",
+        RAW / "cms_maternal" / "Maternal_Health-Hospital.csv",
+        "Maternal Health - Hospital (Care Compare), data for 2025-01-01 to 2025-12-31",
+    )
+    fetch_file(
+        base + "f29bb7c812e242f6edfef0a4b7d0eaca_1760630713/Footnote_Crosswalk.csv",
+        RAW / "cms_maternal" / "Footnote_Crosswalk.csv",
+        "Meaning of the footnote numbers",
+    )
+
+
 def county_adjacency() -> None:
     """Census county adjacency file: used to list out-of-state counties that touch Nebraska."""
     fetch_file(
@@ -237,6 +254,7 @@ SOURCES = {
     "ne_vital_stats": ne_vital_stats,
     "chr_lbw": chr_lbw,
     "cms_pos": cms_pos,
+    "cms_maternal": cms_maternal,
     "county_adjacency": county_adjacency,
     "tiger_landmarks": tiger_landmarks,
     "gazetteer_places": gazetteer_places,
