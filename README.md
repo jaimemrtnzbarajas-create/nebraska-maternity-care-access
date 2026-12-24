@@ -4,7 +4,7 @@
 drive time) from a hospital that delivers babies, and are longer drive times
 associated with later prenatal care or worse birth outcomes?
 
-**Status.** Phase 3: data cleaned into `data/processed/`. Nothing has been analyzed yet.
+**Status.** Phase 4: data cleaned and both hospital lists built. Nothing has been analyzed yet.
 
 ## Why this matters
 
@@ -70,7 +70,13 @@ near the border may deliver there. Addresses are placed on the map with the
 Census Geocoder. Details and limitations:
 [`docs/decisions/phase4-hospitals.md`](docs/decisions/phase4-hospitals.md).
 
-_To come: the current hospital list, drive-time calculation, population weighting, and statistical approach._
+**Delivering hospitals today** (`uv run python -m src.hospitals_current`).
+Each hospital was checked by hand in December 2026 against its website, news,
+Nebraska's list of birthing hospitals or a phone call, and compared with 2025
+deliveries reported to CMS. Where sources conflict it is marked "uncertain".
+Details: [`docs/decisions/phase4b-hospitals-current.md`](docs/decisions/phase4b-hospitals-current.md).
+
+_To come: drive-time calculation, population weighting, and statistical approach._
 
 ## Small numbers and suppression
 

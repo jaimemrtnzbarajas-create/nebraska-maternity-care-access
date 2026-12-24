@@ -86,6 +86,19 @@ Nebraska. Method: `docs/decisions/phase4-hospitals.md`.
 | `geocode_method` | `census geocoder (street address)`, `census geocoder (corrected address…)`, `census TIGER/Line hospital landmark`, or `approximate: town center (Census Gazetteer)` |
 | `geocode_detail` | The matched address, landmark or town |
 
+## `hospitals_current.csv`: hospitals and whether they deliver babies today
+One row per hospital (132), checked 2026-12-24. Method:
+`docs/decisions/phase4b-hospitals-current.md`. ID, address and location columns
+are the same as in `hospitals_2012_2016.csv`.
+| Column | Meaning |
+|---|---|
+| `pos_ob_2026` | CMS obstetric code, Q3 2026: 0 none, 1 staff, 2 under arrangement, 3 both |
+| `status_current` | `delivering`, `not delivering` or `uncertain` |
+| `ended` | Month the unit stopped (YYYY-MM), only where a source gives it |
+| `evidence`, `source_url`, `date_checked` | Why, where from, and when we looked |
+| `cms_2025` | What the hospital's 2025 CMS data says: `deliveries reported`, `some deliveries, too few to publish`, `says it has no labor and delivery`, or `no delivery data` |
+| `cms_deliveries_2025` | Deliveries counted by CMS in 2025, where published |
+
 ## Small numbers
 Several of these tables contain counts of 9 or fewer. They're kept here so
 they can be pooled, but **no figure, table or map in this project shows any

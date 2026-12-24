@@ -34,6 +34,7 @@ from src.geocode import geocode_hospitals
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
+MANUAL = ROOT / "data" / "manual"
 OUT = ROOT / "data" / "processed"
 
 MIN_BIRTHS = 10  # births in a year at the hospital's location to count as delivering
@@ -63,10 +64,11 @@ def ring_counties() -> set[str]:
     return set(ring["neighbor_geoid"])
 
 
-def pos(year: int, ring: set[str]) -> pd.DataFrame:
+def pos(quarter: str, ring: set[str]) -> pd.DataFrame:
+    """Active general and Critical Access Hospitals in the CMS file for a quarter, e.g. "2016Q4"."""
     cols = ["PRVDR_NUM", "FAC_NAME", "ST_ADR", "CITY_NAME", "STATE_CD", "ZIP_CD", "FIPS_STATE_CD",
             "FIPS_CNTY_CD", "PRVDR_CTGRY_CD", "PRVDR_CTGRY_SBTYP_CD", "PGM_TRMNTN_CD", "OB_SRVC_CD", "BED_CNT"]
-    df = pd.read_csv(RAW / "cms_pos" / f"POS_hospital_{year}Q4.csv", dtype=str,
+    df = pd.read_csv(RAW / "cms_pos" / f"POS_hospital_{quarter}.csv", dtype=str,
                      encoding="latin-1", usecols=cols).fillna("")
     df["county_fips"] = df["FIPS_STATE_CD"].str.zfill(2) + df["FIPS_CNTY_CD"].str.zfill(3)
     keep = (
@@ -101,7 +103,7 @@ def location_births(h: pd.DataFrame, places: pd.DataFrame) -> pd.DataFrame:
 
 def build() -> pd.DataFrame:
     ring = ring_counties()
-    p12, p16 = pos(2012, ring), pos(2016, ring)
+    p12, p16 = pos("2012Q4", ring), pos("2016Q4", ring)
     both = p12.merge(p16, on="PRVDR_NUM", how="outer", suffixes=("_2012", "_2016"))
 
     def pick(col):  # prefer the 2016 record for names and addresses
