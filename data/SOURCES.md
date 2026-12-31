@@ -90,15 +90,15 @@ also carry a `source_url` column on every row.
 - **Used by:** later analysis (urban–rural check)
 
 ## CMS Provider of Services (POS) files, hospitals
-- **Name:** Provider of Services File – Hospital & Non-Hospital Facilities, December 2012, December 2016 and Q3 2026
+- **Name:** Provider of Services File – Hospital & Non-Hospital Facilities, December of 2012, 2016 and 2018, and Q3 2026
 - **Publisher:** Centers for Medicare & Medicaid Services (CMS)
-- **URL:** https://data.cms.gov/sites/default/files/2021-01/POS_OTHER_DEC12_0.csv, https://data.cms.gov/sites/default/files/2021-01/POS_OTHER_DEC16.csv, https://data.cms.gov/sites/default/files/2026-10/e5a8afbb-a1f4-4d3b-bdb9-3968e194da0e/Hospital_and_other.DATA.Q3_2026.csv (found through https://data.cms.gov/data.json; landing page https://data.cms.gov/provider-characteristics/hospitals-and-other-facilities/provider-of-services-file-hospital-non-hospital-facilities)
-- **Date downloaded:** 2026-12-19 (`data/raw/cms_pos/manifest.json`)
+- **URL:** https://data.cms.gov/sites/default/files/2021-01/POS_OTHER_DEC12_0.csv, https://data.cms.gov/sites/default/files/2021-01/POS_OTHER_DEC16.csv, https://data.cms.gov/sites/default/files/2019-12/POS_OTHER_DEC18.csv, https://data.cms.gov/sites/default/files/2026-10/e5a8afbb-a1f4-4d3b-bdb9-3968e194da0e/Hospital_and_other.DATA.Q3_2026.csv (found through https://data.cms.gov/data.json; landing page https://data.cms.gov/provider-characteristics/hospitals-and-other-facilities/provider-of-services-file-hospital-non-hospital-facilities)
+- **Date downloaded:** 2026-12-19; December 2018 file 2026-12-31 (`data/raw/cms_pos/manifest.json`)
 - **License / terms:** U.S. federal government work, public domain.
 - **Years / geography covered:** Every Medicare-certified provider in the U.S. at each date. We keep active short-term and Critical Access Hospitals in Nebraska and in the 40 out-of-state counties that touch Nebraska.
 - **Suppression rules:** None (facility records, not people).
 - **Notes:** `OB_SRVC_CD` is the obstetric-services code: 0 = none, 1 = by hospital staff, 2 = under arrangement, 3 = both. Hospitals fill it in themselves at certification, and it isn't always kept up to date, so we check it against births (Phase 4 decision note). The 2026 file gives the candidates for the current-hospital list (Phase 4b).
-- **Used by:** `src/download.py` (`cms_pos`), `src/hospitals.py`, `src/hospitals_current.py`
+- **Used by:** `src/download.py` (`cms_pos`), `src/hospitals.py`, `src/hospitals_current.py`, `src/hospital_lists.py`
 
 ## Census county adjacency file (2023)
 - **Name:** County Adjacency File, 2023
@@ -155,11 +155,44 @@ also carry a `source_url` column on every row.
 - **Notes:** The sample size of measure PC_07a (severe obstetric complications) is used as the count of deliveries. In measure SM_7 a hospital can state that it has no labor and delivery care. Small hospitals often report nothing, so missing data is not evidence of no births.
 - **Used by:** `src/hospitals_current.py`
 
+## OpenStreetMap roads (Geofabrik extracts)
+- **Name:** OpenStreetMap data extracts for NE, CO, IA, KS, MO, SD and WY, as of January 1, 2026
+- **Publisher:** OpenStreetMap contributors, packaged by Geofabrik GmbH
+- **URL:** https://download.geofabrik.de/north-america/us.html (exact file URLs in `data/raw/osm/manifest.json`)
+- **Date downloaded:** see `data/raw/osm/manifest.json`
+- **License / terms:** Open Database License (ODbL) 1.0. Credit "© OpenStreetMap contributors" wherever results appear.
+- **Years / geography covered:** Roads as mapped on January 1, 2026, for Nebraska and every state it borders.
+- **Suppression rules:** None.
+- **Notes:** About 1 GB in total. One pinned date, so every run uses the same roads. Drive times for earlier years use these roads too.
+- **Used by:** `src/roads.py`
+
+## Nebraska Birthing Facilities 2018
+- **Name:** Nebraska Birthing Facilities 2018 (Revised August 2018)
+- **Publisher:** Nebraska DHHS, Early Hearing Detection and Intervention program
+- **URL:** https://dhhs.ne.gov/EHDIEarly%20Hearing%20Detection%20and%20Intervention/NEBRASKA%20BIRTH%20FACILITIES%20SCREENING%20TYPE%2008-2018.pdf
+- **Date downloaded:** 2026-12-31 (`data/raw/ne_birth_facilities/manifest.json`)
+- **License / terms:** Public state document; no license stated.
+- **Years / geography covered:** 54 facilities in Nebraska, August 2018.
+- **Suppression rules:** None (no counts).
+- **Notes:** Entered by hand in `data/manual/ne_birth_facilities_2018.csv` with each facility's CMS number. Includes two hospitals with almost no recorded births.
+- **Used by:** `src/hospital_lists.py`
+
+## Sample drives on Google Maps (hand-built)
+- **Name:** `data/manual/drive_time_checks.csv`
+- **Publisher:** This project; times read by hand from Google Maps
+- **URL:** The directions link on every row (`source_url`)
+- **Date downloaded:** 2026-12-31, about 1 PM Central
+- **License / terms:** Google Maps terms. Eight times noted for comparison only; no Google data is used in the results.
+- **Years / geography covered:** Eight drives across Nebraska.
+- **Suppression rules:** None.
+- **Notes:** `valhalla_minutes` and `osrm_minutes` are the two routers' times for the same trips.
+- **Used by:** Phase 5 decision note
+
 ## Current hospital evidence (hand-built)
 - **Name:** `data/manual/hospitals_current_evidence.csv`
-- **Publisher:** This project, from hospital websites, news, public directories, CMS files and two phone calls
+- **Publisher:** This project, from hospital websites, news, public directories, CMS files and phone calls to hospitals
 - **URL:** One or more in `source_url` on every row. The most used is NPQIC's list of Nebraska birthing hospitals: https://npqic.org/about/our-partners.html (undated)
-- **Date downloaded:** 2026-12-24 (`date_checked` on every row)
+- **Date downloaded:** 2026-12-24 to 2026-12-31 (`date_checked` on every row)
 - **License / terms:** Facts recorded in our own words; pages are linked, not copied.
 - **Years / geography covered:** 132 hospitals in Nebraska and bordering counties, December 2026.
 - **Suppression rules:** No count of 9 or fewer births is recorded.

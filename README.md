@@ -4,7 +4,7 @@
 drive time) from a hospital that delivers babies, and are longer drive times
 associated with later prenatal care or worse birth outcomes?
 
-**Status.** Phase 4: data cleaned and both hospital lists built. Nothing has been analyzed yet.
+**Status.** Phase 5: drive times calculated. Their link to birth outcomes hasn't been analyzed yet.
 
 ## Why this matters
 
@@ -76,7 +76,16 @@ Nebraska's list of birthing hospitals or a phone call, and compared with 2025
 deliveries reported to CMS. Where sources conflict it is marked "uncertain".
 Details: [`docs/decisions/phase4b-hospitals-current.md`](docs/decisions/phase4b-hospitals-current.md).
 
-_To come: drive-time calculation, population weighting, and statistical approach._
+**Drive times** (`uv run python -m src.roads`, then `src.hospital_lists` and
+`src.drive_times`). For each of Nebraska's 1,648 Census block groups we find the
+fastest drive, without traffic, from the point where its population is centered
+to the nearest hospital that delivered babies in each period. Routes come from
+[Valhalla](https://github.com/valhalla/valhalla) running on OpenStreetMap roads
+(© OpenStreetMap contributors, ODbL). Averages are weighted by the number of
+women aged 15–44. Details, checks and limitations:
+[`docs/decisions/phase5-drive-times.md`](docs/decisions/phase5-drive-times.md).
+
+_To come: statistical approach._
 
 ## Small numbers and suppression
 

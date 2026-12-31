@@ -99,6 +99,32 @@ are the same as in `hospitals_2012_2016.csv`.
 | `cms_2025` | What the hospital's 2025 CMS data says: `deliveries reported`, `some deliveries, too few to publish` (can be emergency births only), `says it has no labor and delivery`, or `no delivery data` |
 | `cms_deliveries_2025` | Deliveries counted by CMS in 2025, where published |
 
+## `hospital_lists.csv`: which hospitals delivered in which period
+One row per hospital in either list above (143). Method:
+`docs/decisions/phase5-drive-times.md`.
+| Column | Meaning |
+|---|---|
+| `ccn`, `name`, `city`, `state`, `lon`, `lat`, `geocode_method` | As above |
+| `delivers_2012` … `delivers_2016`, `delivers_2018`, `delivers_2024`, `delivers_today` | True if it counts as delivering in that period (2018 = August for Nebraska, December for the border; 2024 = end of year) |
+| `unsure_2012_2016`, `unsure_2018` | True for border hospitals whose status in that period isn't confirmed; tested both ways |
+
+## `drive_time_matrix.csv`: every route calculated
+One row per block group and hospital within 250 km: `geoid`, `ccn`, `miles`, `minutes`.
+
+## `drive_times_blockgroup.csv`: nearest delivering hospital per block group
+| Column | Meaning |
+|---|---|
+| `geoid`, `county_fips`, `women_15_44` | Block group, its county, and women 15–44 in 2020 |
+| `minutes_<period>`, `miles_<period>`, `ccn_<period>` | Drive to the nearest delivering hospital, and which one |
+| `minutes_2012_2016` | Average of the five yearly drive times |
+| `…_unsure_in`, `…_unsure_out` | The same with unconfirmed border hospitals added or removed |
+
+## `drive_times_county.csv`: county summary, weighted by women 15–44
+| Column | Meaning |
+|---|---|
+| `mean_minutes_<period>` | Average drive time |
+| `pct_over_30_<period>`, `pct_over_60_<period>` | Percent of women 15–44 more than 30 or 60 minutes away |
+
 ## Small numbers
 Several of these tables contain counts of 9 or fewer. They're kept here so
 they can be pooled, but **no figure, table or map in this project shows any

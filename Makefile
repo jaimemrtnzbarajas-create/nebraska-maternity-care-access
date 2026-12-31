@@ -19,7 +19,10 @@ clean_data: download  ## Tidy raw data into data/processed/
 	$(PY) -m src.hospitals_current
 
 analyze: clean_data  ## Drive times, summaries and models into outputs/
-	@echo "[analyze] not implemented yet"
+	$(PY) -m src.roads
+	$(PY) -m src.hospital_lists
+	$(PY) -m src.drive_times
+	@echo "[analyze] summaries and models not implemented yet"
 
 figures: analyze  ## Charts into figures/
 	@echo "[figures] not implemented yet"
