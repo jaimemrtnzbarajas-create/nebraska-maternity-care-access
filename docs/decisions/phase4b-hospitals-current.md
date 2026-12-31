@@ -1,6 +1,6 @@
 # Phase 4b: Which hospitals deliver babies today
 
-Checked 2026-12-24, with Neligh, Osceola, Norton, Hamburg and Washington KS updated on 2026-12-31 in review. Code: `src/hospitals_current.py`.
+Checked 2026-12-24, with Neligh, Osceola, Norton, Hamburg, Hanover and Washington KS updated on 2026-12-31 in review. Code: `src/hospitals_current.py`.
 Hand-built evidence: `data/manual/hospitals_current_evidence.csv` (one row per
 hospital, each with a `source_url` and `date_checked`).
 Output: `data/processed/hospitals_current.csv`.
@@ -17,7 +17,8 @@ Output: `data/processed/hospitals_current.csv`.
    - NPQIC's list, which describes itself as all Nebraska birthing hospitals;
    - CMS's Maternal Health data for calendar year 2025, where hospitals report
      deliveries or say they have no labor and delivery unit;
-   - phone calls by the project author to three hospitals (Tecumseh, Ord and Washington KS).
+   - phone calls by the project author to seven hospitals (Tecumseh, Ord, Osceola, Hamburg IA,
+     and Norton, Hanover and Washington KS).
 3. **Statuses.** *Delivering*: at least one source shows births now or in 2025,
    and we found no later closure. *Not delivering*: a closure report, the
    hospital's own statement, or, where neither exists, absence from
@@ -32,11 +33,11 @@ Output: `data/processed/hospitals_current.csv`.
 | | Delivering | Not delivering | Uncertain |
 |---|---|---|---|
 | Nebraska | 43 | 43 | 0 |
-| Border counties | 19 (CO 5, IA 2, KS 6, MO 1, SD 3, WY 2) | 26 | 1 |
+| Border counties | 19 (CO 5, IA 2, KS 6, MO 1, SD 3, WY 2) | 27 | 0 |
 
 Of the 62 delivering hospitals, 58 also show 2025 deliveries in the CMS data.
 The other four are Valentine (local radio reported 95 births by August 2026),
-Pine Ridge (Indian Health Service page), Osceola (its own services page) and
+Pine Ridge (Indian Health Service page), Osceola (phone call and its own services page) and
 Washington KS (phone call, and a state program counted it as a birthing hospital
 in 2024).
 
@@ -50,7 +51,9 @@ Regional.
 (end of 2024), Sabetha KS (May 2026) and CHI Health Mercy Council Bluffs IA
 (August 2026).
 
-**Uncertain:** Hanover KS. A phone call would settle it.
+**Uncertain:** none. Five hospitals started out uncertain, and phone calls on
+2026-12-31 settled them: Osceola and Washington KS deliver; Norton KS, Hanover KS
+and Hamburg IA do not.
 
 ## Limitations
 
@@ -66,8 +69,8 @@ Regional.
   own site sends deliveries to Norfolk. Also, 22 Nebraska hospitals marked "not
   delivering" rest on not being on it plus CMS records, not on a statement from
   the hospital. Twelve border hospitals rest on the CMS code alone.
-- **Osceola rests on undated pages.** Annie Jeffrey's own site lists labor and
-  delivery, but it reported nothing to CMS for 2025 and no dated source confirms it.
+- **Phone calls are not published sources.** A reader can't look them up, so each
+  one is recorded with its date in the evidence table.
 - **Small volumes.** Five delivering hospitals had too few 2025 deliveries for CMS to
   publish. Units that small can open and close from year to year.
 - Freestanding birth centers and home births are not included.
