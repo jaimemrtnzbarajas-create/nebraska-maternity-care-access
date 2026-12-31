@@ -97,8 +97,8 @@ also carry a `source_url` column on every row.
 - **License / terms:** U.S. federal government work, public domain.
 - **Years / geography covered:** Every Medicare-certified provider in the U.S. at each date. We keep active short-term and Critical Access Hospitals in Nebraska and in the 40 out-of-state counties that touch Nebraska.
 - **Suppression rules:** None (facility records, not people).
-- **Notes:** `OB_SRVC_CD` is the obstetric-services code: 0 = none, 1 = by hospital staff, 2 = under arrangement, 3 = both. Hospitals fill it in themselves at certification, and it isn't always kept up to date, so we check it against births (Phase 4 decision note). The 2026 file is for the current-hospital list (Phase 4b).
-- **Used by:** `src/download.py` (`cms_pos`), `src/hospitals.py`
+- **Notes:** `OB_SRVC_CD` is the obstetric-services code: 0 = none, 1 = by hospital staff, 2 = under arrangement, 3 = both. Hospitals fill it in themselves at certification, and it isn't always kept up to date, so we check it against births (Phase 4 decision note). The 2026 file gives the candidates for the current-hospital list (Phase 4b).
+- **Used by:** `src/download.py` (`cms_pos`), `src/hospitals.py`, `src/hospitals_current.py`
 
 ## Census county adjacency file (2023)
 - **Name:** County Adjacency File, 2023
@@ -144,14 +144,30 @@ also carry a `source_url` column on every row.
 - **Notes:** Last-resort hospital location (town center), always flagged "approximate".
 - **Used by:** `src/geocode.py`
 
+## CMS Maternal Health – Hospital (2025)
+- **Name:** Maternal Health – Hospital (Care Compare), plus CMS's Footnote Crosswalk
+- **Publisher:** Centers for Medicare & Medicaid Services (CMS)
+- **URL:** https://data.cms.gov/provider-data/dataset/nrdb-3fcy
+- **Date downloaded:** 2026-12-24 (`data/raw/cms_maternal/manifest.json`)
+- **License / terms:** U.S. federal government work, public domain.
+- **Years / geography covered:** Hospitals that report to CMS, calendar year 2025.
+- **Suppression rules:** Footnote 1 marks hospitals with too few cases to report. We record "some deliveries, too few to publish" and never estimate the number.
+- **Notes:** The sample size of measure PC_07a (severe obstetric complications) is used as the count of deliveries. In measure SM_7 a hospital can state that it has no labor and delivery care. Small hospitals often report nothing, so missing data is not evidence of no births.
+- **Used by:** `src/hospitals_current.py`
+
+## Current hospital evidence (hand-built)
+- **Name:** `data/manual/hospitals_current_evidence.csv`
+- **Publisher:** This project, from hospital websites, news, public directories, CMS files and two phone calls
+- **URL:** One or more in `source_url` on every row. The most used is NPQIC's list of Nebraska birthing hospitals: https://npqic.org/about/our-partners.html (undated)
+- **Date downloaded:** 2026-12-24 (`date_checked` on every row)
+- **License / terms:** Facts recorded in our own words; pages are linked, not copied.
+- **Years / geography covered:** 132 hospitals in Nebraska and bordering counties, December 2026.
+- **Suppression rules:** No count of 9 or fewer births is recorded.
+- **Notes:** Method and limits in `docs/decisions/phase4b-hospitals-current.md`.
+- **Used by:** `src/hospitals_current.py`
+
 ---
 
-# Planned sources (not yet downloaded)
+# Planned sources
 
-Each one moves to a full entry above, with its download date and terms, in the
-phase that first downloads it. The reasons for each choice are in
-[`docs/decisions/phase1-data-sources.md`](../docs/decisions/phase1-data-sources.md).
-
-| Short name | Publisher | Use | Link |
-|---|---|---|---|
-| CMS Maternal Health – Hospital | CMS | Cross-check of the hospital list | https://catalog.data.gov/dataset/maternal-health-hospital |
+None right now. A source needed by a later phase is listed here until it is downloaded.

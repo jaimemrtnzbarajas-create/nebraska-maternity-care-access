@@ -5,7 +5,7 @@ Output: `data/processed/hospitals_2012_2016.csv` (described in `docs/data-dictio
 
 The study has two time windows (Phase 1 decision), so it needs two hospital
 lists: one for 2012–2016 (Phase 4a, this note) and one for today (Phase 4b,
-to come). This note covers 4a.
+[`phase4b-hospitals-current.md`](phase4b-hospitals-current.md)). This note covers 4a.
 
 ## Options considered
 
