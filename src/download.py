@@ -247,6 +247,23 @@ def gazetteer_places() -> None:
     )
 
 
+# Pinned date, so every run uses the same roads. Geofabrik has kept the January 1
+# file of every year since 2014, while most other dated files get removed.
+OSM_DATE = "260101"
+OSM_STATES = ["nebraska", "colorado", "iowa", "kansas", "missouri", "south-dakota", "wyoming"]
+
+
+def osm_roads() -> None:
+    """OpenStreetMap roads for Nebraska and its six neighbors, from Geofabrik (large files)."""
+    for state in OSM_STATES:
+        name = f"{state}-{OSM_DATE}.osm.pbf"
+        fetch_file(
+            f"https://download.geofabrik.de/north-america/us/{name}",
+            RAW / "osm" / name,
+            "OpenStreetMap extract, as of January 1, 2026",
+        )
+
+
 SOURCES = {
     "census_dhc": census_dhc,
     "census_centers": census_centers,
@@ -258,6 +275,7 @@ SOURCES = {
     "county_adjacency": county_adjacency,
     "tiger_landmarks": tiger_landmarks,
     "gazetteer_places": gazetteer_places,
+    "osm_roads": osm_roads,
 }
 
 

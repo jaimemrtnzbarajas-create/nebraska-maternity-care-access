@@ -155,11 +155,22 @@ also carry a `source_url` column on every row.
 - **Notes:** The sample size of measure PC_07a (severe obstetric complications) is used as the count of deliveries. In measure SM_7 a hospital can state that it has no labor and delivery care. Small hospitals often report nothing, so missing data is not evidence of no births.
 - **Used by:** `src/hospitals_current.py`
 
+## OpenStreetMap roads (Geofabrik extracts)
+- **Name:** OpenStreetMap data extracts for NE, CO, IA, KS, MO, SD and WY, as of January 1, 2026
+- **Publisher:** OpenStreetMap contributors, packaged by Geofabrik GmbH
+- **URL:** https://download.geofabrik.de/north-america/us.html (exact file URLs in `data/raw/osm/manifest.json`)
+- **Date downloaded:** see `data/raw/osm/manifest.json`
+- **License / terms:** Open Database License (ODbL) 1.0. Credit "© OpenStreetMap contributors" wherever results appear.
+- **Years / geography covered:** Roads as mapped on January 1, 2026, for Nebraska and every state it borders.
+- **Suppression rules:** None.
+- **Notes:** About 1 GB in total. One pinned date, so every run uses the same roads. Drive times for earlier years use these roads too.
+- **Used by:** the drive-time step (Phase 5)
+
 ## Current hospital evidence (hand-built)
 - **Name:** `data/manual/hospitals_current_evidence.csv`
-- **Publisher:** This project, from hospital websites, news, public directories, CMS files and two phone calls
+- **Publisher:** This project, from hospital websites, news, public directories, CMS files and phone calls to hospitals
 - **URL:** One or more in `source_url` on every row. The most used is NPQIC's list of Nebraska birthing hospitals: https://npqic.org/about/our-partners.html (undated)
-- **Date downloaded:** 2026-12-24 (`date_checked` on every row)
+- **Date downloaded:** 2026-12-24 to 2026-12-31 (`date_checked` on every row)
 - **License / terms:** Facts recorded in our own words; pages are linked, not copied.
 - **Years / geography covered:** 132 hospitals in Nebraska and bordering counties, December 2026.
 - **Suppression rules:** No count of 9 or fewer births is recorded.
