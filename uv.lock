@@ -819,10 +819,12 @@ name = "nebraska-maternity-care-access"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
+    { name = "osmium" },
     { name = "pandas" },
     { name = "pdfplumber" },
     { name = "pyshp" },
     { name = "python-dotenv" },
+    { name = "pyvalhalla" },
     { name = "requests" },
 ]
 
@@ -834,10 +836,12 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "osmium", specifier = ">=4.4" },
     { name = "pandas", specifier = ">=2.2" },
     { name = "pdfplumber", specifier = ">=0.11" },
     { name = "pyshp", specifier = ">=3.2.0" },
     { name = "python-dotenv", specifier = ">=1.0" },
+    { name = "pyvalhalla", specifier = ">=3.9.3" },
     { name = "requests", specifier = ">=2.32" },
 ]
 
@@ -885,6 +889,23 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/d5/0b/73d2bd5be85d3178a862e8354e2d6441b4040fadf1e7d999e01b0bdfa5c6/numpy-2.5.5-cp312-cp312-win32.whl", hash = "sha256:263b2aa236d752b18f90c5107137d24b2e3856d7db37725609f0ab5bcdb58881", size = 6146378, upload-time = "2026-11-15T21:30:28.328Z" },
     { url = "https://files.pythonhosted.org/packages/d1/71/b1ce51834c21020d189332979d38ba7350eb6cd7ca8c8ec424a663b0ca6f/numpy-2.5.5-cp312-cp312-win_amd64.whl", hash = "sha256:919eb420662b0b4ba34889df503f3d5329775b0c1d5f7e5f5af4fba8315b1e30", size = 12580189, upload-time = "2026-11-15T21:30:30.025Z" },
     { url = "https://files.pythonhosted.org/packages/c2/5e/09ae9d0d02fbfe6b160043349bbe73e6bbbbfb2565bb46146dd943687271/numpy-2.5.5-cp312-cp312-win_arm64.whl", hash = "sha256:f6622e32cb46c60bee3b2c7dd7f5c22bdc86fcb8630336b4822ec81c3986111a", size = 10535386, upload-time = "2026-11-15T21:30:32.112Z" },
+]
+
+[[package]]
+name = "osmium"
+version = "4.4.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "requests" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/64/3c/f4c208d83f60ad481d1ab67f458b462fe719489d62bed2e298b779986a99/osmium-4.4.0.tar.gz", hash = "sha256:0cae6035310501bee2778b3187d8f6992315a73f41b722335f8ab67a84d94b2e", size = 542225, upload-time = "2026-12-10T13:50:45.026Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/1c/b0/988a8f0d93f088b4edd11993e5423ce105795e7d43c0b62bad0ff182f8a8/osmium-4.4.0-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:d4709d861ac1a5925a5f37c29f562a5ca3057f9cde79355efe8efa0666f51b60", size = 1320245, upload-time = "2026-12-10T13:48:28.548Z" },
+    { url = "https://files.pythonhosted.org/packages/c9/7d/36148573e1c25e85b938a0035fc31b08ff7931dac83616435d0b0ca53702/osmium-4.4.0-cp312-cp312-macosx_11_0_x86_64.whl", hash = "sha256:55f90f401c8ada6a9dd1ae17a735d49923c8aa5ac64184ae280bcd6f958db444", size = 1484303, upload-time = "2026-12-10T13:48:31.253Z" },
+    { url = "https://files.pythonhosted.org/packages/41/04/cfd3e58cb4c04d136c4d50a969b1c1de1f70e9926e562742638085714d18/osmium-4.4.0-cp312-cp312-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:937b1c6ee6dad5c508943ee9df5480ed44778088643dd5d703f98546db756a33", size = 1736935, upload-time = "2026-12-10T13:48:34.218Z" },
+    { url = "https://files.pythonhosted.org/packages/99/2e/6ff4eb4651ad01c82b8bc58894913abc8d5a4835c7f4e40e4f69d80d15f9/osmium-4.4.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:ecafde45fe14ee68ac6090745b797aecc907dc7daa2ea4d33ebd568b37aa9733", size = 1884695, upload-time = "2026-12-10T13:48:38.411Z" },
+    { url = "https://files.pythonhosted.org/packages/4a/82/6c0f07dd340f851c98164ff0ec62f565f17fe7181218321ba71483fb0c2b/osmium-4.4.0-cp312-cp312-win_amd64.whl", hash = "sha256:494628846816a10437fed0d70ed49fa9c627032394546ad89d0d35622d9148bd", size = 1946224, upload-time = "2026-12-10T13:48:43.633Z" },
+    { url = "https://files.pythonhosted.org/packages/e5/87/a9ba69c490ca038af954b8ec394c09378d547aa313f11c79f7495fdacee3/osmium-4.4.0-cp312-cp312-win_arm64.whl", hash = "sha256:7a50b69b7998d2ebeed81756ce9bd29301e8214cb2a1e21debf35a451491977d", size = 2075975, upload-time = "2026-12-10T13:48:49.168Z" },
 ]
 
 [[package]]
@@ -1146,6 +1167,18 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/21/25/5473e46b179f8e8b4ad3aeeb36773d1701b7770eaf5e5bc2025c7303b598/python_json_logger-4.2.0.tar.gz", hash = "sha256:e371ebe22ec01e289850102091a2b1f6fc9e655c7f1f5f29073936756c290afa", size = 18211, upload-time = "2026-08-15T11:36:38.232Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/dc/55/6467fde553886cb293e41538f3a8b4e4fd4688c6df242cf982162d8367fb/python_json_logger-4.2.0-py3-none-any.whl", hash = "sha256:158a52126fcd6869e09574d2b66272666f3dc8f468c62637ef9a1fa883719cb9", size = 14988, upload-time = "2026-08-15T11:36:36.821Z" },
+]
+
+[[package]]
+name = "pyvalhalla"
+version = "3.9.3"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/17/5d/c0eaeb904c78f639f2d33252287d9664647807683a5953d0a2518bd5c421/pyvalhalla-3.9.3.tar.gz", hash = "sha256:24a593d1b427e33c60e9a41d80ab8d480302086a93b6626f9bf5997f99f8b4ab", size = 36636816, upload-time = "2026-11-17T10:26:38.1Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/04/d1/b18896c01ac34ad8094a44a039ab2269d92aeab50703e959875dcb73ebfb/pyvalhalla-3.9.3-cp312-abi3-macosx_15_0_arm64.whl", hash = "sha256:6dd2f5178fceef31a0b0cdfb905243a1603dfbd9f6e77f598507f97fd0eb134f", size = 26170574, upload-time = "2026-11-17T10:26:18.584Z" },
+    { url = "https://files.pythonhosted.org/packages/22/24/1d84917eb27c89e077998fddfff2d56c45c558735abfc81fe2f120007913/pyvalhalla-3.9.3-cp312-abi3-manylinux_2_28_aarch64.whl", hash = "sha256:ae53672819129a7dbe18c097d5413cb35b289503d9d289816431955c652b1cd8", size = 34904374, upload-time = "2026-11-17T10:26:23.575Z" },
+    { url = "https://files.pythonhosted.org/packages/33/04/1ac26dad7a2933684b03a7569ad519777eeb1742c1942eba76144504d5a8/pyvalhalla-3.9.3-cp312-abi3-manylinux_2_28_x86_64.whl", hash = "sha256:3b9aea5b8035ca5a5cb3073f8ca36a85402ec6cc6b629e47f3f1e7bc5a4d7873", size = 37703043, upload-time = "2026-11-17T10:26:28.391Z" },
+    { url = "https://files.pythonhosted.org/packages/a6/cb/7d0e2cceabbe81b4f5184a773e922205b84006ca3727952646610dfc4702/pyvalhalla-3.9.3-cp312-abi3-win_amd64.whl", hash = "sha256:2cf0d92f878783add8d2354e5e525d80dbb85052203f6a8752951ac19c8382c7", size = 22320250, upload-time = "2026-11-17T10:26:32.762Z" },
 ]
 
 [[package]]

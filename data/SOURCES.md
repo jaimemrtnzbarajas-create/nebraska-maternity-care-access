@@ -90,15 +90,15 @@ also carry a `source_url` column on every row.
 - **Used by:** later analysis (urban–rural check)
 
 ## CMS Provider of Services (POS) files, hospitals
-- **Name:** Provider of Services File – Hospital & Non-Hospital Facilities, December 2012, December 2016 and Q3 2026
+- **Name:** Provider of Services File – Hospital & Non-Hospital Facilities, December of 2012, 2016 and 2018, and Q3 2026
 - **Publisher:** Centers for Medicare & Medicaid Services (CMS)
-- **URL:** https://data.cms.gov/sites/default/files/2021-01/POS_OTHER_DEC12_0.csv, https://data.cms.gov/sites/default/files/2021-01/POS_OTHER_DEC16.csv, https://data.cms.gov/sites/default/files/2026-10/e5a8afbb-a1f4-4d3b-bdb9-3968e194da0e/Hospital_and_other.DATA.Q3_2026.csv (found through https://data.cms.gov/data.json; landing page https://data.cms.gov/provider-characteristics/hospitals-and-other-facilities/provider-of-services-file-hospital-non-hospital-facilities)
-- **Date downloaded:** 2026-12-19 (`data/raw/cms_pos/manifest.json`)
+- **URL:** https://data.cms.gov/sites/default/files/2021-01/POS_OTHER_DEC12_0.csv, https://data.cms.gov/sites/default/files/2021-01/POS_OTHER_DEC16.csv, https://data.cms.gov/sites/default/files/2019-12/POS_OTHER_DEC18.csv, https://data.cms.gov/sites/default/files/2026-10/e5a8afbb-a1f4-4d3b-bdb9-3968e194da0e/Hospital_and_other.DATA.Q3_2026.csv (found through https://data.cms.gov/data.json; landing page https://data.cms.gov/provider-characteristics/hospitals-and-other-facilities/provider-of-services-file-hospital-non-hospital-facilities)
+- **Date downloaded:** 2026-12-19; December 2018 file 2026-12-31 (`data/raw/cms_pos/manifest.json`)
 - **License / terms:** U.S. federal government work, public domain.
 - **Years / geography covered:** Every Medicare-certified provider in the U.S. at each date. We keep active short-term and Critical Access Hospitals in Nebraska and in the 40 out-of-state counties that touch Nebraska.
 - **Suppression rules:** None (facility records, not people).
 - **Notes:** `OB_SRVC_CD` is the obstetric-services code: 0 = none, 1 = by hospital staff, 2 = under arrangement, 3 = both. Hospitals fill it in themselves at certification, and it isn't always kept up to date, so we check it against births (Phase 4 decision note). The 2026 file gives the candidates for the current-hospital list (Phase 4b).
-- **Used by:** `src/download.py` (`cms_pos`), `src/hospitals.py`, `src/hospitals_current.py`
+- **Used by:** `src/download.py` (`cms_pos`), `src/hospitals.py`, `src/hospitals_current.py`, `src/hospital_lists.py`
 
 ## Census county adjacency file (2023)
 - **Name:** County Adjacency File, 2023
@@ -164,7 +164,18 @@ also carry a `source_url` column on every row.
 - **Years / geography covered:** Roads as mapped on January 1, 2026, for Nebraska and every state it borders.
 - **Suppression rules:** None.
 - **Notes:** About 1 GB in total. One pinned date, so every run uses the same roads. Drive times for earlier years use these roads too.
-- **Used by:** the drive-time step (Phase 5)
+- **Used by:** `src/roads.py`
+
+## Nebraska Birthing Facilities 2018
+- **Name:** Nebraska Birthing Facilities 2018 (Revised August 2018)
+- **Publisher:** Nebraska DHHS, Early Hearing Detection and Intervention program
+- **URL:** https://dhhs.ne.gov/EHDIEarly%20Hearing%20Detection%20and%20Intervention/NEBRASKA%20BIRTH%20FACILITIES%20SCREENING%20TYPE%2008-2018.pdf
+- **Date downloaded:** 2026-12-31 (`data/raw/ne_birth_facilities/manifest.json`)
+- **License / terms:** Public state document; no license stated.
+- **Years / geography covered:** 54 facilities in Nebraska, August 2018.
+- **Suppression rules:** None (no counts).
+- **Notes:** Entered by hand in `data/manual/ne_birth_facilities_2018.csv` with each facility's CMS number. Includes two hospitals with almost no recorded births.
+- **Used by:** `src/hospital_lists.py`
 
 ## Current hospital evidence (hand-built)
 - **Name:** `data/manual/hospitals_current_evidence.csv`

@@ -181,13 +181,14 @@ def chr_lbw() -> None:
 
 def cms_pos() -> None:
     """CMS Provider of Services (POS) files: every Medicare-certified hospital,
-    with an obstetric-services code (OB_SRVC_CD). December 2012, December 2016
-    and the newest quarter (Q3 2026). URLs come from https://data.cms.gov/data.json.
+    with an obstetric-services code (OB_SRVC_CD). December 2012, 2016 and
+    2018, and the newest quarter (Q3 2026). URLs come from https://data.cms.gov/data.json.
     """
     base = "https://data.cms.gov/sites/default/files/"
     files = {
         "POS_hospital_2012Q4.csv": "2021-01/POS_OTHER_DEC12_0.csv",
         "POS_hospital_2016Q4.csv": "2021-01/POS_OTHER_DEC16.csv",
+        "POS_hospital_2018Q4.csv": "2019-12/POS_OTHER_DEC18.csv",
         "POS_hospital_2026Q3.csv": "2026-10/e5a8afbb-a1f4-4d3b-bdb9-3968e194da0e/Hospital_and_other.DATA.Q3_2026.csv",
     }
     for name, path in files.items():
@@ -208,6 +209,16 @@ def cms_maternal() -> None:
         base + "f29bb7c812e242f6edfef0a4b7d0eaca_1760630713/Footnote_Crosswalk.csv",
         RAW / "cms_maternal" / "Footnote_Crosswalk.csv",
         "Meaning of the footnote numbers",
+    )
+
+
+def ne_birth_facilities() -> None:
+    """Nebraska DHHS list of birthing facilities, revised August 2018 (one-page PDF)."""
+    fetch_file(
+        "https://dhhs.ne.gov/EHDIEarly%20Hearing%20Detection%20and%20Intervention/"
+        "NEBRASKA%20BIRTH%20FACILITIES%20SCREENING%20TYPE%2008-2018.pdf",
+        RAW / "ne_birth_facilities" / "Nebraska_Birthing_Facilities_2018-08.pdf",
+        "Early Hearing Detection and Intervention program: city, facility, screening type",
     )
 
 
@@ -272,6 +283,7 @@ SOURCES = {
     "chr_lbw": chr_lbw,
     "cms_pos": cms_pos,
     "cms_maternal": cms_maternal,
+    "ne_birth_facilities": ne_birth_facilities,
     "county_adjacency": county_adjacency,
     "tiger_landmarks": tiger_landmarks,
     "gazetteer_places": gazetteer_places,
