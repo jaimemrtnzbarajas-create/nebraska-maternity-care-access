@@ -18,7 +18,6 @@ Outputs:
 from __future__ import annotations
 
 import json
-import os
 from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
@@ -31,10 +30,15 @@ from src.roads import CONFIG
 
 MAX_KM = 250
 BATCH = 25  # block groups per request
-# Each worker holds its own copy of the roads it uses, so memory grows with the
-# number of workers. Computers with many cores ran out when every core got one.
-WORKERS = min(4, os.cpu_count() or 1)
+# Memory. Each worker is a separate program with its own copy of the roads, about
+# 1.5 GB each, so we use only two, whatever the computer.
+WORKERS = 2
 CACHE_BYTES = 256 * 1024 * 1024  # road data each worker may keep in memory
+# Valhalla sets memory aside in advance for this many road points per search. Its
+# default (2 million) adds up to over 6 GB per worker. Linux only counts what gets
+# used, but Windows counts it all, and the script ran out. Searches that need more
+# than this still get it, so results don't change.
+RESERVED_POINTS = 100_000
 KM_PER_MILE = 1.609344
 # Start and end each trip on a public street: not a private lane or parking lot
 # (gated ones have no legal way out, so no route is found), and not a freeway.
@@ -56,6 +60,7 @@ def make_actor():
 
     config = json.loads(CONFIG.read_text())
     config["mjolnir"]["max_cache_size"] = CACHE_BYTES
+    config["thor"]["max_reserved_labels_count_bidir_dijkstras"] = RESERVED_POINTS
     # Without this, Valhalla prints a line per request, plus "errors" about
     # optional files (live traffic) that we don't use. Real failures still stop the script.
     config["logging"]["type"] = ""
