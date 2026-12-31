@@ -1,0 +1,9 @@
+geoid,county,ccn,hospital,google_minutes,google_miles,valhalla_minutes,valhalla_miles,osrm_minutes,notes,source_url,date_checked
+311530106231,Sarpy,280060,Chi Health Creighton University Medical Center - B,18,7.6,13.2,7.094,15.2,Google said this time included traffic,"https://www.google.com/maps/dir/?api=1&origin=41.14997,-96.04774&destination=41.23796,-96.02879&travelmode=driving",2026-12-31
+310519778003,Dixon,281349,Pender Community Health,15,12.3,14.2,12.314,17.7,,"https://www.google.com/maps/dir/?api=1&origin=42.27580,-96.73153&destination=42.11065,-96.71162&travelmode=driving",2026-12-31
+311519608001,Saline,281301,Fillmore County Hospital,24,24.0,24.4,24.043,31.5,,"https://www.google.com/maps/dir/?api=1&origin=40.50785,-97.15742&destination=40.52437,-97.58536&travelmode=driving",2026-12-31
+311459631003,Red Willow,281363,Community Hospital,29,21.3,25.2,21.557,35.4,,"https://www.google.com/maps/dir/?api=1&origin=40.10983,-100.37674&destination=40.20442,-100.60947&travelmode=driving",2026-12-31
+311339678001,Pawnee,281364,"Beatrice Community Hospital & Health Center, Inc",41,32.3,36.7,32.38,45.9,,"https://www.google.com/maps/dir/?api=1&origin=40.15656,-96.31928&destination=40.31375,-96.74713&travelmode=driving",2026-12-31
+310039798001,Antelope,281329,Avera St Anthony'S Hospital,36,34.6,34.6,34.447,43.1,,"https://www.google.com/maps/dir/?api=1&origin=42.12964,-98.18674&destination=42.46009,-98.65104&travelmode=driving",2026-12-31
+311759714002,Valley,281334,Boone County Health Center,65,65.3,62.6,65.334,78.1,,"https://www.google.com/maps/dir/?api=1&origin=41.60000,-98.93544&destination=41.68346,-98.00542&travelmode=driving",2026-12-31
+310099724001,Blaine,281313,Gothenburg Health,79,77.6,81.0,77.654,101.4,,"https://www.google.com/maps/dir/?api=1&origin=41.90614,-100.01337&destination=40.93817,-100.15385&travelmode=driving",2026-12-31

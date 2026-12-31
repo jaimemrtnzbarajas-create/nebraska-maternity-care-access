@@ -48,12 +48,27 @@ Hooker (67), Thomas (66), Valley (64), Garfield and Grant (63).
 
 ## Checks
 
-- **Speeds are the main uncertainty.** We routed the same trips with a second
-  tool, OSRM, using its default car settings. Its times are about 28% longer for
-  drives over 15 minutes, and it puts 30,260 women over 30 minutes instead of
-  14,186. OSRM's default assumes cars go at 80% of the speed limit; Valhalla
-  assumes close to the limit. A comparison with Google Maps on sample drives
-  is needed before the 30- and 60-minute counts are treated as final.
+- **Times agree with Google Maps.** The project author looked up eight sample
+  drives on December 31, 2026 (`data/manual/drive_time_checks.csv`). On the seven
+  without a traffic note, Google's times total 4% more than Valhalla's; the average
+  gap is about 2 minutes. The eighth, in the Omaha area, was 18 minutes against
+  13, and Google said it included traffic. Distances match within 0.3 miles,
+  except that one (7.6 against 7.1).
+- **A second tool runs slow.** OSRM, with its default car settings, gives times
+  about 28% longer than Valhalla on drives over 15 minutes, and about 22% longer
+  than Google on those seven. Its default assumes cars go at 80% of the speed limit.
+- **We did not adjust the times.** Eight drives are too few to set a correction.
+  Instead, we show how the counts change if every drive took longer:
+
+  | Women 15–44 over 30 min | As calculated | 5% longer | 10% longer |
+  |---|---|---|---|
+  | 2012–2016 average | 8,678 | 9,593 | 11,378 |
+  | August 2018 | 10,826 | 11,797 | 13,604 |
+  | End of 2024 | 13,961 | 14,918 | 18,258 |
+  | Today | 14,186 | 15,143 | 18,335 |
+
+  The counts are sensitive to the exact cutoff, but the increase over time holds
+  in every column.
 - **The ranking is solid.** The two tools almost agree on the order of places
   from nearest to farthest (rank correlation 0.99 for block groups).
 - **Unconfirmed border hospitals barely matter.** Adding or dropping them changes
@@ -66,6 +81,7 @@ Hooker (67), Thomas (66), Valley (64), Garfield and Grant (63).
 ## Limitations
 
 - Drive time is to the nearest delivering hospital, not the one a woman used.
+- Times may run a few percent short, and more in Omaha and Lincoln at busy hours.
 - No weather, traffic, gravel-road conditions or time getting to the car.
 - The road leading from a home to the nearest public street isn't counted.
   Half of block group centers are within 31 meters of one, and the farthest is 3.3 km.

@@ -177,6 +177,17 @@ also carry a `source_url` column on every row.
 - **Notes:** Entered by hand in `data/manual/ne_birth_facilities_2018.csv` with each facility's CMS number. Includes two hospitals with almost no recorded births.
 - **Used by:** `src/hospital_lists.py`
 
+## Sample drives on Google Maps (hand-built)
+- **Name:** `data/manual/drive_time_checks.csv`
+- **Publisher:** This project; times read by hand from Google Maps
+- **URL:** The directions link on every row (`source_url`)
+- **Date downloaded:** 2026-12-31, about 1 PM Central
+- **License / terms:** Google Maps terms. Eight times noted for comparison only; no Google data is used in the results.
+- **Years / geography covered:** Eight drives across Nebraska.
+- **Suppression rules:** None.
+- **Notes:** `valhalla_minutes` and `osrm_minutes` are the two routers' times for the same trips.
+- **Used by:** Phase 5 decision note
+
 ## Current hospital evidence (hand-built)
 - **Name:** `data/manual/hospitals_current_evidence.csv`
 - **Publisher:** This project, from hospital websites, news, public directories, CMS files and phone calls to hospitals

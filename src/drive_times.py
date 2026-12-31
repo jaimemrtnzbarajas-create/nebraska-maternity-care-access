@@ -121,6 +121,9 @@ def main() -> None:
             county[f"pct_over_{b}_{p}"] = (100 * over.groupby(out["county_fips"]).sum() / county["women_15_44"]).round(1)
             line += f" | over {b} min: {over.sum():6,} ({over.sum() / w.sum():.1%})"
         print(line)
+        # Sample drives on Google Maps ran about 4% longer, so show how much the counts depend on that.
+        print(" " * 19 + "over 30 min if drives took 5% / 10% longer: "
+              + " / ".join(f"{w[t * f > 30].sum():,}" for f in (1.05, 1.10)))
     check(county["women_15_44"].gt(0).all() and len(county) == 93, "all 93 counties have a result")
     county.reset_index().to_csv(OUT / "drive_times_county.csv", index=False)
 
