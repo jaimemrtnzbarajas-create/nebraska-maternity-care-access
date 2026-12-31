@@ -1,6 +1,6 @@
 # Phase 4b: Which hospitals deliver babies today
 
-Checked 2026-12-24, with Neligh, Osceola, Norton and Hamburg updated on 2026-12-31 in review. Code: `src/hospitals_current.py`.
+Checked 2026-12-24, with Neligh, Osceola, Norton, Hamburg and Washington KS updated on 2026-12-31 in review. Code: `src/hospitals_current.py`.
 Hand-built evidence: `data/manual/hospitals_current_evidence.csv` (one row per
 hospital, each with a `source_url` and `date_checked`).
 Output: `data/processed/hospitals_current.csv`.
@@ -17,7 +17,7 @@ Output: `data/processed/hospitals_current.csv`.
    - NPQIC's list, which describes itself as all Nebraska birthing hospitals;
    - CMS's Maternal Health data for calendar year 2025, where hospitals report
      deliveries or say they have no labor and delivery unit;
-   - phone calls by the project author to two hospitals (Tecumseh and Ord).
+   - phone calls by the project author to three hospitals (Tecumseh, Ord and Washington KS).
 3. **Statuses.** *Delivering*: at least one source shows births now or in 2025,
    and we found no later closure. *Not delivering*: a closure report, the
    hospital's own statement, or, where neither exists, absence from
@@ -32,11 +32,13 @@ Output: `data/processed/hospitals_current.csv`.
 | | Delivering | Not delivering | Uncertain |
 |---|---|---|---|
 | Nebraska | 43 | 43 | 0 |
-| Border counties | 18 (CO 5, IA 2, KS 5, MO 1, SD 3, WY 2) | 26 | 2 |
+| Border counties | 19 (CO 5, IA 2, KS 6, MO 1, SD 3, WY 2) | 26 | 1 |
 
-Of the 61 delivering hospitals, 58 also show 2025 deliveries in the CMS data.
-The other three are Valentine (local radio reported 95 births by August 2026),
-Pine Ridge (Indian Health Service page) and Osceola (its own services page).
+Of the 62 delivering hospitals, 58 also show 2025 deliveries in the CMS data.
+The other four are Valentine (local radio reported 95 births by August 2026),
+Pine Ridge (Indian Health Service page), Osceola (its own services page) and
+Washington KS (phone call, and a state program counted it as a birthing hospital
+in 2024).
 
 **Nebraska changes since 2012–2016.** Eleven hospitals that delivered in all five
 of those years no longer do: Aurora, Bellevue, Broken Bow, Cozad, Fairbury,
@@ -48,8 +50,7 @@ Regional.
 (end of 2024), Sabetha KS (May 2026) and CHI Health Mercy Council Bluffs IA
 (August 2026).
 
-**Uncertain:** Washington KS (probably delivering: a state program counted it as a
-birthing hospital in 2024) and Hanover KS. A phone call to each would settle them.
+**Uncertain:** Hanover KS. A phone call would settle it.
 
 ## Limitations
 
