@@ -17,6 +17,8 @@ Outputs:
 
 from __future__ import annotations
 
+import json
+import os
 from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
@@ -29,6 +31,10 @@ from src.roads import CONFIG
 
 MAX_KM = 250
 BATCH = 25  # block groups per request
+# Each worker holds its own copy of the roads it uses, so memory grows with the
+# number of workers. Computers with many cores ran out when every core got one.
+WORKERS = min(4, os.cpu_count() or 1)
+CACHE_BYTES = 256 * 1024 * 1024  # road data each worker may keep in memory
 KM_PER_MILE = 1.609344
 # Start and end each trip on a public street: not a private lane or parking lot
 # (gated ones have no legal way out, so no route is found), and not a freeway.
@@ -45,13 +51,22 @@ def straight_km(lat1, lon1, lat2, lon2):
 _actor = None
 
 
+def make_actor():
+    import valhalla
+
+    config = json.loads(CONFIG.read_text())
+    config["mjolnir"]["max_cache_size"] = CACHE_BYTES
+    # Without this, Valhalla prints a line per request, plus "errors" about
+    # optional files (live traffic) that we don't use. Real failures still stop the script.
+    config["logging"]["type"] = ""
+    return valhalla.Actor(config)
+
+
 def route_batch(job: tuple[list, list]) -> list[tuple]:
     """Ask Valhalla for all times between a few block groups and the hospitals near them."""
     global _actor
     if _actor is None:
-        import valhalla
-
-        _actor = valhalla.Actor(str(CONFIG))
+        _actor = make_actor()
     starts, ends = job
     answer = _actor.matrix({
         "sources": [{"lon": x, "lat": y, "search_filter": PUBLIC_STREETS} for _, x, y in starts],
@@ -71,7 +86,7 @@ def matrix(bg: pd.DataFrame, h: pd.DataFrame) -> pd.DataFrame:
         far = straight_km(b.lat.values[:, None], b.lon.values[:, None], h.lat.values, h.lon.values).min(axis=0)
         jobs.append((list(b[["geoid", "lon", "lat"]].itertuples(index=False, name=None)),
                      list(h.loc[far <= MAX_KM, ["ccn", "lon", "lat"]].itertuples(index=False, name=None))))
-    with ProcessPoolExecutor() as pool:
+    with ProcessPoolExecutor(WORKERS) as pool:
         rows = [r for part in pool.map(route_batch, jobs) for r in part]
     m = pd.DataFrame(rows, columns=["geoid", "ccn", "seconds", "miles"])
     m["minutes"] = (m.pop("seconds") / 60).round(1)
