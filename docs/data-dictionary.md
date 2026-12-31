@@ -96,7 +96,7 @@ are the same as in `hospitals_2012_2016.csv`.
 | `status_current` | `delivering`, `not delivering` or `uncertain` |
 | `ended` | Month the unit stopped (YYYY-MM), only where a source gives it |
 | `evidence`, `source_url`, `date_checked` | Why, where from, and when we looked |
-| `cms_2025` | What the hospital's 2025 CMS data says: `deliveries reported`, `some deliveries, too few to publish`, `says it has no labor and delivery`, or `no delivery data` |
+| `cms_2025` | What the hospital's 2025 CMS data says: `deliveries reported`, `some deliveries, too few to publish` (can be emergency births only), `says it has no labor and delivery`, or `no delivery data` |
 | `cms_deliveries_2025` | Deliveries counted by CMS in 2025, where published |
 
 ## Small numbers

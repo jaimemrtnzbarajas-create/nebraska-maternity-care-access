@@ -1,6 +1,6 @@
 # Phase 4b: Which hospitals deliver babies today
 
-Checked 2026-12-24. Code: `src/hospitals_current.py`.
+Checked 2026-12-24, with Neligh corrected on 2026-12-31 in review. Code: `src/hospitals_current.py`.
 Hand-built evidence: `data/manual/hospitals_current_evidence.csv` (one row per
 hospital, each with a `source_url` and `date_checked`).
 Output: `data/processed/hospitals_current.csv`.
@@ -24,23 +24,23 @@ Output: `data/processed/hospitals_current.csv`.
    NPQIC's list (Nebraska) or a CMS code of no obstetrics (border counties).
    *Uncertain*: sources conflict or are too thin. We don't guess.
 4. **Automatic cross-check.** The script stops if a hospital marked "not
-   delivering" had 2025 deliveries in the CMS data, unless its unit closed in
+   delivering" has a published 2025 delivery count in the CMS data, unless its unit closed in
    2025 or later, or if one marked delivering told CMS it has no unit.
 
 ## Results
 
 | | Delivering | Not delivering | Uncertain |
 |---|---|---|---|
-| Nebraska | 43 | 42 | 1 |
+| Nebraska | 42 | 43 | 1 |
 | Border counties | 18 (CO 5, IA 2, KS 5, MO 1, SD 3, WY 2) | 24 | 4 |
 
-Of the 61 delivering hospitals, 59 also show 2025 deliveries in the CMS data.
+Of the 60 delivering hospitals, 58 also show 2025 deliveries in the CMS data.
 The other two are Valentine (local radio reported 95 births by August 2026)
 and Pine Ridge (Indian Health Service page).
 
-**Nebraska changes since 2012–2016.** Ten hospitals that delivered in all five
+**Nebraska changes since 2012–2016.** Eleven hospitals that delivered in all five
 of those years no longer do: Aurora, Bellevue, Broken Bow, Cozad, Fairbury,
-Falls City, Grant, Henderson, Imperial and St. Paul. Two now deliver that the
+Falls City, Grant, Henderson, Imperial, Neligh and St. Paul. Two now deliver that the
 earlier list didn't have as delivering: Grand Island Regional (new) and Kearney
 Regional.
 
@@ -61,10 +61,11 @@ Hamburg IA. A phone call to each would settle them.
 - **Evidence varies.** Many hospital web pages carry no date. For a few large
   hospitals the only evidence is the 2025 CMS count, so a closure during 2026
   that made no news we found would be missed.
-- **NPQIC's list is undated**, and 22 Nebraska hospitals marked "not
+- **NPQIC's list is undated and partly out of date.** It still names Neligh, whose
+  own site sends deliveries to Norfolk. Also, 22 Nebraska hospitals marked "not
   delivering" rest on not being on it plus CMS records, not on a statement from
   the hospital. Twelve border hospitals rest on the CMS code alone.
-- **Small volumes.** Six delivering hospitals had too few 2025 deliveries for CMS to
+- **Small volumes.** Five delivering hospitals had too few 2025 deliveries for CMS to
   publish. Units that small can open and close from year to year.
 - Freestanding birth centers and home births are not included.
 - Four delivering hospitals are placed at their town center: Pender, Sidney,

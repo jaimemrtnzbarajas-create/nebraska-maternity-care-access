@@ -30,7 +30,7 @@ def cms_2025() -> pd.DataFrame:
 
     PC_07a (severe obstetric complications) is counted over deliveries, so its
     "Sample" is the number of deliveries CMS counted. Footnote 1 means there
-    were some, but too few to publish. SM_7 lets a hospital say it has no
+    were too few to publish, which can include emergency births. SM_7 lets a hospital say it has no
     labor and delivery unit.
     """
     m = pd.read_csv(RAW / "cms_maternal" / "Maternal_Health-Hospital.csv", dtype=str, encoding="utf-8-sig")
@@ -66,10 +66,12 @@ def build() -> pd.DataFrame:
     h = h.merge(cms_2025(), left_on="ccn", right_index=True, how="left")
     h["cms_2025"] = h["cms_2025"].fillna("no delivery data")
 
-    had = h["cms_2025"].isin(["deliveries reported", "some deliveries, too few to publish"])
+    # Only a published count is strong enough to stop the script. "Too few to publish"
+    # can be a few emergency births at a hospital with no unit (Neligh, for example).
+    had = h["cms_2025"].eq("deliveries reported")
     ended_since = h["ended"] >= "2025-01"  # it could have delivered in 2025 before closing
     check(not (had & h["status_current"].eq("not delivering") & ~ended_since).any(),
-          "no hospital marked 'not delivering' had 2025 deliveries, unless its unit closed in 2025 or later")
+          "no hospital marked 'not delivering' has a published 2025 delivery count, unless its unit closed in 2025 or later")
     check(not (h["cms_2025"].eq("says it has no labor and delivery") & h["status_current"].ne("not delivering")).any(),
           "no hospital that told CMS it has no unit is marked delivering or uncertain")
     return h.sort_values(["state", "city", "name"], ignore_index=True)
