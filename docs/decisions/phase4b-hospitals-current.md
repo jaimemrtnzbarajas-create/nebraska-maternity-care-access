@@ -1,6 +1,6 @@
 # Phase 4b: Which hospitals deliver babies today
 
-Checked 2026-12-24, with Neligh corrected on 2026-12-31 in review. Code: `src/hospitals_current.py`.
+Checked 2026-12-24, with Neligh, Osceola, Norton and Hamburg updated on 2026-12-31 in review. Code: `src/hospitals_current.py`.
 Hand-built evidence: `data/manual/hospitals_current_evidence.csv` (one row per
 hospital, each with a `source_url` and `date_checked`).
 Output: `data/processed/hospitals_current.csv`.
@@ -31,12 +31,12 @@ Output: `data/processed/hospitals_current.csv`.
 
 | | Delivering | Not delivering | Uncertain |
 |---|---|---|---|
-| Nebraska | 42 | 43 | 1 |
-| Border counties | 18 (CO 5, IA 2, KS 5, MO 1, SD 3, WY 2) | 24 | 4 |
+| Nebraska | 43 | 43 | 0 |
+| Border counties | 18 (CO 5, IA 2, KS 5, MO 1, SD 3, WY 2) | 26 | 2 |
 
-Of the 60 delivering hospitals, 58 also show 2025 deliveries in the CMS data.
-The other two are Valentine (local radio reported 95 births by August 2026)
-and Pine Ridge (Indian Health Service page).
+Of the 61 delivering hospitals, 58 also show 2025 deliveries in the CMS data.
+The other three are Valentine (local radio reported 95 births by August 2026),
+Pine Ridge (Indian Health Service page) and Osceola (its own services page).
 
 **Nebraska changes since 2012–2016.** Eleven hospitals that delivered in all five
 of those years no longer do: Aurora, Bellevue, Broken Bow, Cozad, Fairbury,
@@ -48,8 +48,8 @@ Regional.
 (end of 2024), Sabetha KS (May 2026) and CHI Health Mercy Council Bluffs IA
 (August 2026).
 
-**Uncertain:** Annie Jeffrey (Osceola NE), Norton, Hanover and Washington KS, and
-Hamburg IA. A phone call to each would settle them.
+**Uncertain:** Washington KS (probably delivering: a state program counted it as a
+birthing hospital in 2024) and Hanover KS. A phone call to each would settle them.
 
 ## Limitations
 
@@ -65,6 +65,8 @@ Hamburg IA. A phone call to each would settle them.
   own site sends deliveries to Norfolk. Also, 22 Nebraska hospitals marked "not
   delivering" rest on not being on it plus CMS records, not on a statement from
   the hospital. Twelve border hospitals rest on the CMS code alone.
+- **Osceola rests on undated pages.** Annie Jeffrey's own site lists labor and
+  delivery, but it reported nothing to CMS for 2025 and no dated source confirms it.
 - **Small volumes.** Five delivering hospitals had too few 2025 deliveries for CMS to
   publish. Units that small can open and close from year to year.
 - Freestanding birth centers and home births are not included.
